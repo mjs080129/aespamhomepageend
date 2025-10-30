@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>aespam - AI 스마트팜</title>
+<style>
+  * { box-sizing: border-box; margin:0; padding:0;}
+  body { font-family:'Arial',sans-serif; background:#f9f9f9; color:#222;}
+  header { background:#003366; padding:20px; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center;}
+  .logo { color:white; font-size:26px; font-weight:bold;}
+  nav { display:flex; gap:15px; flex-wrap:wrap;}
+  nav button { background:none; border:none; color:white; font-size:20px; cursor:pointer; padding:10px 14px; text-align:center;}
+  nav button:hover:not(.disabled), nav button.active { background:#005599; border-radius:5px;}
+  nav button.disabled { color:#999; cursor:default;}
+  .slider { width:100%; height:300px; background:url('background.jpg') center/cover no-repeat; display:flex; align-items:center; justify-content:center; text-align:center; color:white; font-size:28px; font-weight:bold; text-shadow:1px 1px 4px #000;}
+  .content { display:none; padding:20px; text-align:center; font-size:22px; line-height:2.0;}
+  .content.active { display:block;}
+  footer { background:#eee; text-align:center; padding:20px; font-size:16px; color:#555;}
+
+  /* 회사소개 슬라이드 */
+  .company-slide { position:relative; max-width:100%; height:80vh; margin:0 auto; overflow:hidden; }
+  .company-slide img { width:100%; height:100%; object-fit:contain; display:none; border:10px solid #f9f9f9; box-sizing:border-box; }
+  .company-slide img.active { display:block; }
+  .slide-btn { position:absolute; top:50%; transform:translateY(-50%); background:rgba(0,0,0,0.3); color:white; border:none; font-size:30px; padding:10px; cursor:pointer; }
+  .prev { left:10px; }
+  .next { right:10px; }
+
+  @media (max-width:1024px) {
+    .slider { font-size:22px; height:200px;}
+    nav { justify-content:center; margin-top:10px;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">에스팜 (aespam)</div>
+  <nav>
+    <button onclick="menuClick(event,'home')" class="active">홈</button>
+    <button onclick="menuClick(event,'company')">회사소개</button>
+    <button onclick="menuClick(event,'team')">임원소개</button>
+    <button onclick="menuClick(event,'products')">제품소개</button>
+    <button class="disabled">기술/서비스 소개</button>
+    <button class="disabled">채용안내</button>
+    <button class="disabled">고객문의</button>
+    <button class="disabled">오시는길</button>
+  </nav>
+</header>
+
+<div class="slider">
+  Bringing Nature into Your Life,<br>Technology into Nature.
+</div>
+
+<div id="loadingOverlay" style="position:fixed; top:0; left:0; width:100%; height:100%; background:white; z-index:9999; opacity:0; pointer-events:none; display:flex; align-items:center; justify-content:center; font-size:28px; color:#003366; font-weight:bold;">Loading...</div>
+
+<section id="home" class="content active">
+  <h2>환영합니다</h2>
+  <p>에스팜은 AI 기반의 개인 맞춤형 스마트팜을 통해 지속 가능한 미래 농업을 제안합니다.</p>
+</section>
+
+<section id="company" class="content">
+  <h2>회사소개</h2>
+  <div class="company-slide" id="companySlide">
+    <button class="slide-btn prev" onclick="prevSlide('companySlide')">&#10094;</button>
+    <button class="slide-btn next" onclick="nextSlide('companySlide')">&#10095;</button>
+    <img src="hssg1.jpg" class="active">
+    <img src="hssg2.jpg">
+    <img src="hssg3.jpg">
+    <img src="hssg4.jpg">
+    <img src="hssg5.jpg">
+    <img src="hssg7.jpg">
+  </div>
+</section>
+
+<section id="team" class="content">
+  <h2>임원소개</h2>
+  <p>대표이사: 문준서</p>
+  <p>이사: 백기현, 신희원, 박소언</p>
+</section>
+
+<section id="products" class="content">
+  <h2>제품소개 - AI 스마트팜</h2>
+  <div class="company-slide" id="productSlide">
+    <button class="slide-btn prev" onclick="prevSlide('productSlide')">&#10094;</button>
+    <button class="slide-btn next" onclick="nextSlide('productSlide')">&#10095;</button>
+    <img src="hssg3.jpg" class="active">
+    <img src="hssg5.jpg">
+  </div>
+</section>
+
+<footer>
+  ⓒ 2025 에스팜(aespam). All rights reserved.
+</footer>
+
+<script>
+  const loadingOverlay = document.getElementById('loadingOverlay');
+  let currentSection = 'home';
+
+  function menuClick(event, id) {
+    if (id === currentSection) return;
+    loadingOverlay.style.opacity=1; loadingOverlay.style.pointerEvents='all';
+    setTimeout(() => {
+      document.querySelectorAll('.content').forEach(sec => sec.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      document.querySelectorAll('nav button').forEach(btn=>btn.classList.remove('active'));
+      event.target.classList.add('active');
+      currentSection=id;
+      loadingOverlay.style.opacity=0; loadingOverlay.style.pointerEvents='none';
+    },600);
+  }
+
+  // 슬라이드 기능
+  function nextSlide(slideId){
+    const container=document.getElementById(slideId);
+    const imgs=container.querySelectorAll('img');
+    let idx=[...imgs].findIndex(img=>img.classList.contains('active'));
+    imgs[idx].classList.remove('active');
+    idx=(idx+1)%imgs.length;
+    imgs[idx].classList.add('active');
+  }
+  function prevSlide(slideId){
+    const container=document.getElementById(slideId);
+    const imgs=container.querySelectorAll('img');
+    let idx=[...imgs].findIndex(img=>img.classList.contains('active'));
+    imgs[idx].classList.remove('active');
+    idx=(idx-1+imgs.length)%imgs.length;
+    imgs[idx].classList.add('active');
+  }
+
+  // 자동 슬라이드 (5초 간격)
+  setInterval(()=>{nextSlide('companySlide'); nextSlide('productSlide');},5000);
+</script>
+
+</body>
+</html>
